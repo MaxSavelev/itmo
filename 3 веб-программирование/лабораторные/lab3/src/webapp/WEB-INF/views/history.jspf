@@ -1,0 +1,26 @@
+<%@ page pageEncoding="UTF-8" %>
+<div class="table-wrap">
+    <table class="results">
+        <thead>
+            <tr><th>X</th><th>Y</th><th>R</th><th>Результат</th></tr>
+        </thead>
+        <tbody id="history-body">
+            <c:choose>
+                <c:when test="${empty sessionScope.checkHistory.results}">
+                    <tr><td colspan="4">Проверок пока нет.</td></tr>
+                </c:when>
+                <c:otherwise>
+                    <c:forEach var="check" items="${sessionScope.checkHistory.results}">
+                        <tr data-x="${check.x}" data-y="${check.y}"
+                            data-r="${check.r}" data-hit="${check.hit}">
+                            <td>${check.x}</td>
+                            <td>${check.y}</td>
+                            <td>${check.r}</td>
+                            <td class="${check.hit ? 'hit' : 'miss'}">${check.hit ? 'Попадание' : 'Промах'}</td>
+                        </tr>
+                    </c:forEach>
+                </c:otherwise>
+            </c:choose>
+        </tbody>
+    </table>
+</div>
